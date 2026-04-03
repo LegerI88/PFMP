@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Stage — Exercices interactifs</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #253461;
+    --blue: #2f5fcc;
+    --blue-light: #e8eeff;
+    --blue-mid: #b8caff;
+    --teal: #0e9f8a;
+    --teal-light: #e0f5f2;
+    --amber: #c47a1a;
+    --amber-light: #fff3dc;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --green: #2d7d3a;
+    --green-light: #e8f5ea;
+    --gray-100: #f5f6fa;
+    --gray-200: #e8eaf0;
+    --gray-400: #9ba3b8;
+    --gray-600: #5a6278;
+    --gray-800: #2d3148;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(26,39,68,0.08);
+    --shadow-md: 0 4px 24px rgba(26,39,68,0.12);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(26,39,68,0.3);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 60px;
+  }
+  .header-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: white;
+    white-space: nowrap;
+  }
+  .header-logo span { color: #7fa8ff; }
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.1); }
+  .nav-tab.active { color: white; background: rgba(255,255,255,0.18); font-weight: 500; }
+  .nav-tab .tab-num {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    font-size: 11px;
+    text-align: center;
+    line-height: 18px;
+    margin-right: 5px;
+  }
+  .nav-tab.done .tab-num { background: var(--teal); color: white; }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* ── HOME ── */
+  .home-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(127,168,255,0.2);
+    color: #7fa8ff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); max-width: 480px; }
+
+  .exo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .exo-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    border: 1.5px solid var(--gray-200);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .exo-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .exo-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 0.75rem;
+  }
+  .exo-card-title { font-size: 15px; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; }
+  .exo-card-sub { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+  .exo-card-meta {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 0.75rem;
+    font-size: 12px; color: var(--gray-400);
+  }
+  .exo-card-meta span { display: flex; align-items: center; gap: 4px; }
+  .badge-done {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px; font-weight: 500;
+    padding: 2px 8px; border-radius: 99px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--gray-200);
+    margin-bottom: 1.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.5rem;
+  }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-navy { background: #e8eeff; color: var(--navy); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+  .section-sub { font-size: 13px; color: var(--gray-600); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { margin-bottom: 1.25rem; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray-400); margin-bottom: 5px; }
+  .progress-track { background: var(--gray-200); border-radius: 99px; height: 5px; overflow: hidden; }
+  .progress-fill { background: var(--blue); height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── QUIZ ── */
+  .quiz-question { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 1rem; line-height: 1.5; }
+  .quiz-scenario {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: var(--navy-mid);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    color: var(--gray-800);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+  .choice.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .choice.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .choice.reveal { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .choice:disabled { cursor: default; }
+
+  .feedback {
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 0.75rem;
+  }
+  .feedback-ok { background: var(--green-light); color: var(--green); border: 1px solid #b8dfc0; }
+  .feedback-ko { background: var(--red-light); color: var(--red); border: 1px solid #f5c5c0; }
+  .feedback strong { display: block; margin-bottom: 3px; }
+
+  .tip-box {
+    background: var(--amber-light);
+    border: 1px solid #f0d090;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: var(--amber);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+  .tip-box b { display: block; margin-bottom: 2px; }
+
+  .timer-row {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--gray-600);
+    margin-bottom: 1rem;
+    background: var(--gray-100);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+  }
+  .timer-num { font-size: 16px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; min-width: 32px; }
+  .timer-danger .timer-num { color: var(--red); }
+  .q-counter { font-size: 12px; color: var(--gray-400); margin-bottom: 0.5rem; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.6rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-800);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--gray-100); }
+  .btn-primary { background: var(--blue); border-color: var(--blue); color: white; }
+  .btn-primary:hover { background: #254db5; border-color: #254db5; }
+  .btn-teal { background: var(--teal); border-color: var(--teal); color: white; }
+  .btn-teal:hover { background: #0b8070; }
+  .btn-navy { background: var(--navy); border-color: var(--navy); color: white; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+
+  /* ── SCORE CARDS ── */
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+  .score-card { background: var(--gray-100); border-radius: var(--radius); padding: 1rem; text-align: center; }
+  .score-val { font-size: 26px; font-weight: 600; color: var(--navy); }
+  .score-lbl { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+  /* ── DRAG & DROP ── */
+  /* ── STICKY WORD BANK ── */
+  .bank-sticky-wrap {
+    position: sticky;
+    top: 60px; /* hauteur du header */
+    z-index: 50;
+    background: var(--gray-100);
+    padding: 8px 0 6px;
+    margin-bottom: 0.75rem;
+  }
+  .bank-sticky-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 5px;
+  }
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 0.75rem 1rem;
+    background: var(--white);
+    border: 1.5px solid var(--blue-mid);
+    border-radius: var(--radius-lg);
+    min-height: 50px;
+    box-shadow: 0 3px 12px rgba(26,39,68,0.10);
+  }
+  .word-chip {
+    background: var(--blue-light);
+    border: 1.5px solid var(--blue-mid);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .word-chip:hover:not(.used):not(.selected-chip) { background: var(--blue-mid); }
+  .word-chip.dragging { opacity: 0.4; }
+  .word-chip.selected-chip {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47,95,204,0.25);
+    transform: scale(1.05);
+  }
+  .word-chip.used { opacity: 0.22; cursor: default; pointer-events: none; text-decoration: line-through; }
+  .blank-drop.waiting { animation: pulse-blank 1s infinite; }
+  @keyframes pulse-blank {
+    0%,100% { background: var(--blue-light); }
+    50% { background: var(--blue-mid); }
+  }
+
+  .blank-drop {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 2px solid var(--blue);
+    padding: 2px 8px;
+    margin: 0 4px;
+    border-radius: 4px 4px 0 0;
+    background: var(--blue-light);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue);
+    cursor: pointer;
+    transition: all 0.15s;
+    vertical-align: middle;
+    min-height: 26px;
+    line-height: 22px;
+  }
+  .blank-drop.filled { background: #d0f0e0; border-color: var(--green); color: var(--green); }
+  .blank-drop.wrong-fill { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .blank-drop.correct-fill { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .blank-drop.drag-over { background: var(--blue-mid); border-color: var(--blue); }
+
+  /* CV / Lettre layout */
+  .doc-wrapper {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .doc-section { margin-bottom: 1.25rem; }
+  .doc-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border-bottom: 1.5px solid var(--blue-light);
+    padding-bottom: 4px;
+    margin-bottom: 0.5rem;
+  }
+  .cv-header-block {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .cv-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .cv-name { font-family: 'DM Serif Display', serif; font-size: 20px; }
+  .cv-poste { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .cv-contact { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* Phone exercise */
+  .phone-frame {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 1.5rem;
+    max-width: 340px;
+    margin: 0 auto 1.25rem;
+    color: white;
+    box-shadow: 0 8px 32px rgba(26,39,68,0.3);
+  }
+  .phone-status { font-size: 11px; color: rgba(255,255,255,0.5); text-align: center; margin-bottom: 1rem; }
+  .phone-caller {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .phone-caller-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 0.5rem;
+  }
+  .phone-caller-name { font-size: 18px; font-weight: 500; }
+  .phone-caller-sub { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .phone-bubble {
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px 14px 14px 4px;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* Results */
+  .breakdown { margin-top: 0.5rem; }
+  .breakdown-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; }
+  .breakdown-item:last-child { border-bottom: none; }
+  .bk-icon { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .bk-ok { background: var(--green-light); color: var(--green); }
+  .bk-ko { background: var(--red-light); color: var(--red); }
+  .bk-q { font-weight: 500; color: var(--gray-800); margin-bottom: 2px; }
+  .bk-a { color: var(--gray-600); }
+  .bk-correct { color: var(--green); }
+
+  /* Global results */
+  .global-result {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .global-result-title { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 0.5rem; }
+  .global-result-sub { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .global-score { font-size: 48px; font-weight: 600; color: #7fa8ff; margin: 0.75rem 0; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .score-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .score-val { font-size: 20px; }
+    .cv-header-block { flex-direction: column; }
+    .exo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">Mon<span>Stage</span></div>
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="nav-tab active" onclick="goPage('home')">Accueil</button>
+      <button class="nav-tab" id="tab-1" onclick="goPage('page1')"><span class="tab-num">1</span>Entretien</button>
+      <button class="nav-tab" id="tab-2" onclick="goPage('page2')"><span class="tab-num">2</span>CV</button>
+      <button class="nav-tab" id="tab-3" onclick="goPage('page3')"><span class="tab-num">3</span>Lettre</button>
+      <button class="nav-tab" id="tab-4" onclick="goPage('page4')"><span class="tab-num">4</span>Téléphone</button>
+      <button class="nav-tab" id="tab-5" onclick="goPage('page5')"><span class="tab-num">5</span>Droits</button>
+      <button class="nav-tab" id="tab-res" onclick="goPage('page-results')">Bilan</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ HOME ═══════════════════════════════════════════ -->
+<div id="home" class="page active">
+  <div class="container">
+    <div class="home-hero">
+      <div class="hero-tag">Créé par LEGER Isabelle</div>
+      <div class="hero-title">Prépare ta recherche<br>de stage</div>
+      <div class="hero-sub">5 exercices interactifs pour maîtriser toutes les étapes : CV, lettre de motivation, entretien, appel téléphonique et droits du stagiaire.</div>
+    </div>
+    <div class="exo-grid">
+      <div class="exo-card" onclick="goPage('page1')" id="home-card-1">
+        <div class="exo-card-icon" style="background:#e8eeff;">💬</div>
+        <div class="exo-card-title">L'entretien d'embauche</div>
+        <div class="exo-card-sub">20 questions sur la préparation, la tenue, les réponses aux recruteurs.</div>
+        <div class="exo-card-meta"><span>⏱ ~30 min</span><span>📊 20 questions</span></div>
+      </div>
+      <div class="exo-card" onclick="goPage('page2')" id="home-card-2">
+        <div class="exo-card-icon" style="background:#e0f5f2;">📄</div>
+        <div class="exo-card-title">Le CV à compléter</div>
+        <div class="exo-card-sub">Glisse les bons mots dans le CV pour le rendre complet et professionnel.</div>
+        <div class="exo-card-meta"><span>⏱ ~10 min</span><span>🧩 Glisser-déposer</span></div>
+      </div>
+      <div class="exo-card" onclick="goPage('page3')" id="home-card-3">
+        <div class="exo-card-icon" style="background:#fff3dc;">✉️</div>
+        <div class="exo-card-title">La lettre de motivation</div>
+        <div class="exo-card-sub">Complète la lettre en plaçant les bons mots aux bons endroits.</div>
+        <div class="exo-card-meta"><span>⏱ ~10 min</span><span>🧩 Glisser-déposer</span></div>
+      </div>
+      <div class="exo-card" onclick="goPage('page4')" id="home-card-4">
+        <div class="exo-card-icon" style="background:#e8eeff;">📞</div>
+        <div class="exo-card-title">L'appel téléphonique</div>
+        <div class="exo-card-sub">Mise en situation : un recruteur t'appelle. Comment réagir ?</div>
+        <div class="exo-card-meta"><span>⏱ ~10 min</span><span>🎭 Simulation</span></div>
+      </div>
+      <div class="exo-card" onclick="goPage('page5')" id="home-card-5">
+        <div class="exo-card-icon" style="background:#e8f5ea;">⚖️</div>
+        <div class="exo-card-title">Droits du stagiaire</div>
+        <div class="exo-card-sub">Vrai ou Faux ? Teste tes connaissances sur tes droits en stage.</div>
+        <div class="exo-card-meta"><span>⏱ ~10 min</span><span>📊 12 questions</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 1 : ENTRETIEN ═══════════════════════════════════════════ -->
+<div id="page1" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag tag-blue">Exercice 1</div>
+      <div class="section-title">L'entretien d'embauche</div>
+      <div class="section-sub">20 questions — 4 phases — Chronomètre de 60 s par question</div>
+    </div>
+    <div id="quiz1-intro" class="card">
+      <p style="margin-bottom:1rem;font-size:14px;color:var(--gray-600);">Tu postules pour un stage de 3 semaines dans une enseigne de commerce ou d'accueil. Aujourd'hui tu passes l'entretien. Réponds aux questions en sélectionnant la meilleure réponse.</p>
+      <button class="btn btn-primary" onclick="startQuiz1()">Commencer l'entretien →</button>
+    </div>
+    <div id="quiz1-area" style="display:none">
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="q1-phase">Phase 1</span><span id="q1-counter">1/20</span></div>
+        <div class="progress-track"><div class="progress-fill" id="q1-prog" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="timer-row" id="q1-timer-row"><span>Temps :</span><span class="timer-num" id="q1-time">60</span><span>s</span></div>
+        <div class="quiz-scenario" id="q1-scenario" style="display:none"></div>
+        <div class="q-counter" id="q1-qcount"></div>
+        <div class="quiz-question" id="q1-question"></div>
+        <div class="choices" id="q1-choices"></div>
+        <div id="q1-feedback"></div>
+        <div id="q1-tip"></div>
+        <div class="btn-row"><button class="btn btn-primary" id="q1-next" style="display:none" onclick="nextQ1()">Question suivante →</button></div>
+      </div>
+    </div>
+    <div id="quiz1-result" style="display:none">
+      <div class="score-grid">
+        <div class="score-card"><div class="score-val" id="q1-res-score">0</div><div class="score-lbl">Score</div></div>
+        <div class="score-card"><div class="score-val" id="q1-res-pct">0%</div><div class="score-lbl">Réussite</div></div>
+        <div class="score-card"><div class="score-val" id="q1-res-lvl">—</div><div class="score-lbl">Niveau</div></div>
+      </div>
+      <div class="card"><div class="card-title" style="font-weight:600;margin-bottom:0.75rem;">Détail par question</div><div class="breakdown" id="q1-breakdown"></div></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="restartQuiz1()">Recommencer</button><button class="btn" onclick="goPage('home')">Accueil</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 2 : CV ═══════════════════════════════════════════ -->
+<div id="page2" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag tag-teal">Exercice 2</div>
+      <div class="section-title">Le CV à compléter</div>
+      <div class="section-sub">Glisse les mots de la banque vers les zones surlignées en bleu dans le CV.</div>
+    </div>
+
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:0.5rem;">
+      <strong>Comment faire :</strong> Clique sur une étiquette bleue pour la sélectionner (elle devient foncée), puis clique sur la zone pointillée dans le CV pour la placer. Tu peux aussi glisser-déposer. Clique sur une zone déjà remplie pour libérer le mot.
+    </p>
+
+    <div class="bank-sticky-wrap">
+      <div class="bank-sticky-label">🧩 Banque de mots — clique puis place</div>
+      <div class="word-bank" id="cv-bank"></div>
+    </div>
+
+    <div class="doc-wrapper" id="cv-doc">
+      <div class="cv-header-block">
+        <div class="cv-avatar">👤</div>
+        <div>
+          <div class="cv-name">Léa <span class="blank-drop" id="cvb-0" data-answer="MARTIN" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-0')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-0')">________</span></div>
+          <div class="cv-poste">Élève en <span class="blank-drop" id="cvb-1" data-answer="Bac Pro Vente" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-1')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-1')">________</span></div>
+          <div class="cv-contact">📧 lea.martin@email.fr &nbsp;|&nbsp; 📞 06 12 34 56 78 &nbsp;|&nbsp; 📍 Strasbourg</div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Objectif de stage</div>
+        <p>Recherche un stage de <span class="blank-drop" id="cvb-2" data-answer="3 semaines" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-2')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-2')">________</span> dans le secteur du commerce et de la vente afin de développer mes compétences en <span class="blank-drop" id="cvb-3" data-answer="relation client" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-3')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-3')">________</span>.</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Formation</div>
+        <p><strong>2023 – 2025</strong> — <span class="blank-drop" id="cvb-4" data-answer="Bac Professionnel" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-4')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-4')">________</span> Commerce, Lycée Jean Monnet, Strasbourg</p>
+        <p><strong>2020 – 2023</strong> — Brevet des Collèges, Collège Victor Hugo, Strasbourg</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Expériences</div>
+        <p><strong>Décembre 2023</strong> — Vente de produits <span class="blank-drop" id="cvb-5" data-answer="solidaires" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-5')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-5')">________</span> lors de la foire de Noël du lycée (gestion d'une caisse, accueil du public)</p>
+        <p><strong>Été 2023</strong> — <span class="blank-drop" id="cvb-6" data-answer="Baby-sitting" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-6')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-6')">________</span> régulier pour 2 familles du quartier (sens des responsabilités, ponctualité)</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Compétences</div>
+        <p>✓ Accueil et <span class="blank-drop" id="cvb-7" data-answer="conseil" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-7')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-7')">________</span> client &nbsp; ✓ Gestion d'une <span class="blank-drop" id="cvb-8" data-answer="caisse" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-8')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-8')">________</span> &nbsp; ✓ Utilisation du <span class="blank-drop" id="cvb-9" data-answer="logiciel" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-9')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-9')">________</span> Word et Excel</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Langues</div>
+        <p>Français (langue maternelle) — Anglais (<span class="blank-drop" id="cvb-10" data-answer="niveau B1" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-10')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-10')">________</span>) — Allemand (notions)</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Loisirs &amp; centres d'intérêt</div>
+        <p><span class="blank-drop" id="cvb-11" data-answer="Bénévolat" ondragover="dragOver(event)" ondrop="dropWord(event,'cvb-11')" ondragleave="dragLeave(event)" onclick="clickBlank('cvb-11')">________</span> à la Croix-Rouge — Photographie — Théâtre</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-teal" onclick="checkCV()">Vérifier mes réponses ✓</button>
+      <button class="btn" onclick="resetCV()">Recommencer</button>
+    </div>
+    <div id="cv-result" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 3 : LETTRE ═══════════════════════════════════════════ -->
+<div id="page3" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag tag-amber">Exercice 3</div>
+      <div class="section-title">La lettre de motivation</div>
+      <div class="section-sub">Complète la lettre en glissant les mots manquants aux bons endroits.</div>
+    </div>
+
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:0.5rem;">
+      <strong>Comment faire :</strong> Clique sur une étiquette pour la sélectionner, puis clique sur une zone bleue dans la lettre pour la placer.
+    </p>
+
+    <div class="bank-sticky-wrap">
+      <div class="bank-sticky-label">🧩 Banque de mots — clique puis place</div>
+      <div class="word-bank" id="lm-bank"></div>
+    </div>
+
+    <div class="doc-wrapper" id="lm-doc">
+      <p style="text-align:right;font-size:13px;color:var(--gray-600);margin-bottom:1rem;">Strasbourg, le 15 janvier 2025</p>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:1rem;"><strong>Léa Martin</strong> — lea.martin@email.fr — 06 12 34 56 78<br>
+      <strong>À l'attention de</strong> Madame Dupont, Responsable RH — Boutique MODE&amp;STYLE</p>
+      <hr style="border:none;border-top:1px solid var(--gray-200);margin:1rem 0;">
+
+      <p style="margin-bottom:0.85rem;"><strong>Objet :</strong> Candidature à un stage de <span class="blank-drop" id="lmb-0" data-answer="3 semaines" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-0')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-0')">________</span> en vente</p>
+
+      <p style="margin-bottom:0.85rem;">Madame,</p>
+
+      <p style="margin-bottom:0.85rem;">Élève en classe de Terminale Bac Pro <span class="blank-drop" id="lmb-1" data-answer="Commerce" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-1')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-1')">________</span> au Lycée Jean Monnet de Strasbourg, je me permets de vous adresser ma <span class="blank-drop" id="lmb-2" data-answer="candidature" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-2')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-2')">________</span> pour effectuer un stage au sein de votre boutique.</p>
+
+      <p style="margin-bottom:0.85rem;">Votre enseigne m'a particulièrement séduite par sa <span class="blank-drop" id="lmb-3" data-answer="réputation" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-3')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-3')">________</span> en matière de <span class="blank-drop" id="lmb-4" data-answer="qualité" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-4')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-4')">________</span> de service et par les valeurs qu'elle défend. Cette opportunité me permettrait de mettre en pratique les compétences acquises en cours et de développer mon sens du <span class="blank-drop" id="lmb-5" data-answer="contact" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-5')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-5')">________</span> avec la clientèle.</p>
+
+      <p style="margin-bottom:0.85rem;">Au cours de ma formation, j'ai développé des compétences en <span class="blank-drop" id="lmb-6" data-answer="accueil" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-6')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-6')">________</span>, en techniques de vente et en gestion de caisse. Ma participation à la foire de Noël du lycée m'a permis de m'exercer en situation <span class="blank-drop" id="lmb-7" data-answer="réelle" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-7')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-7')">________</span>.</p>
+
+      <p style="margin-bottom:0.85rem;"><span class="blank-drop" id="lmb-8" data-answer="Dynamique" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-8')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-8')">________</span>, <span class="blank-drop" id="lmb-9" data-answer="ponctuelle" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-9')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-9')">________</span> et <span class="blank-drop" id="lmb-10" data-answer="motivée" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-10')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-10')">________</span>, je suis prête à m'investir pleinement dans les missions qui me seront confiées et à respecter les règles de votre établissement.</p>
+
+      <p style="margin-bottom:0.85rem;">Je reste disponible pour un <span class="blank-drop" id="lmb-11" data-answer="entretien" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-11')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-11')">________</span> à votre convenance et vous prie d'agréer, Madame, l'expression de mes <span class="blank-drop" id="lmb-12" data-answer="salutations" ondragover="dragOver(event)" ondrop="dropWord(event,'lmb-12')" ondragleave="dragLeave(event)" onclick="clickBlank('lmb-12')">________</span> distinguées.</p>
+
+      <p style="margin-top:1rem;font-weight:500;">Léa Martin</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-teal" onclick="checkLM()">Vérifier mes réponses ✓</button>
+      <button class="btn" onclick="resetLM()">Recommencer</button>
+    </div>
+    <div id="lm-result" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 4 : TÉLÉPHONE ═══════════════════════════════════════════ -->
+<div id="page4" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag tag-navy">Exercice 4</div>
+      <div class="section-title">L'appel téléphonique</div>
+      <div class="section-sub">Mise en situation : un recruteur t'appelle pour un stage. Comment réagir à chaque étape ?</div>
+    </div>
+    <div id="phone-intro" class="card">
+      <p style="font-size:14px;color:var(--gray-600);margin-bottom:1rem;">Tu viens d'envoyer ta candidature à la boutique MODE&amp;STYLE. Ton téléphone sonne. C'est Madame Dupont, la responsable RH. Fais les bons choix à chaque étape !</p>
+      <button class="btn btn-primary" onclick="startPhone()">Commencer la simulation →</button>
+    </div>
+    <div id="phone-area" style="display:none">
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="ph-step-lbl">Étape 1/8</span><span id="ph-score-lbl">0 pts</span></div>
+        <div class="progress-track"><div class="progress-fill" id="ph-prog" style="width:0%"></div></div>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-status" id="ph-status">📶 Appel en cours</div>
+        <div class="phone-caller">
+          <div class="phone-caller-icon">👩‍💼</div>
+          <div class="phone-caller-name">Mme Dupont</div>
+          <div class="phone-caller-sub">MODE&amp;STYLE — RH</div>
+        </div>
+        <div class="phone-bubble" id="ph-bubble"></div>
+      </div>
+      <div class="card">
+        <div class="quiz-question" id="ph-question"></div>
+        <div class="choices" id="ph-choices"></div>
+        <div id="ph-feedback"></div>
+        <div class="btn-row"><button class="btn btn-primary" id="ph-next" style="display:none" onclick="nextPhone()">Étape suivante →</button></div>
+      </div>
+    </div>
+    <div id="phone-result" style="display:none">
+      <div class="score-grid">
+        <div class="score-card"><div class="score-val" id="ph-res-score">0</div><div class="score-lbl">Points</div></div>
+        <div class="score-card"><div class="score-val" id="ph-res-pct">0%</div><div class="score-lbl">Réussite</div></div>
+        <div class="score-card"><div class="score-val" id="ph-res-lvl">—</div><div class="score-lbl">Niveau</div></div>
+      </div>
+      <div class="card"><div class="breakdown" id="ph-breakdown"></div></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="startPhone()">Recommencer</button><button class="btn" onclick="goPage('home')">Accueil</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 5 : DROITS ═══════════════════════════════════════════ -->
+<div id="page5" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag tag-green">Exercice 5</div>
+      <div class="section-title">Droits du stagiaire</div>
+      <div class="section-sub">Vrai ou Faux ? 9 affirmations sur tes droits en stage en France.</div>
+    </div>
+    <div id="quiz5-intro" class="card">
+      <p style="font-size:14px;color:var(--gray-600);margin-bottom:1rem;">Ces questions portent sur le droit français applicable aux stages en entreprise (sources : Code de l'éducation, loi du 10 juillet 2014 sur les stages). Lis chaque affirmation et réponds Vrai ou Faux.</p>
+      <button class="btn btn-primary" onclick="startQuiz5()">Commencer le quiz →</button>
+    </div>
+    <div id="quiz5-area" style="display:none">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Question</span><span id="q5-counter">1/12</span></div>
+        <div class="progress-track"><div class="progress-fill" id="q5-prog" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="q-counter" id="q5-qcount"></div>
+        <div class="quiz-question" id="q5-question"></div>
+        <div class="choices" id="q5-choices"></div>
+        <div id="q5-feedback"></div>
+        <div class="btn-row"><button class="btn btn-primary" id="q5-next" style="display:none" onclick="nextQ5()">Question suivante →</button></div>
+      </div>
+    </div>
+    <div id="quiz5-result" style="display:none">
+      <div class="score-grid">
+        <div class="score-card"><div class="score-val" id="q5-res-score">0</div><div class="score-lbl">Score</div></div>
+        <div class="score-card"><div class="score-val" id="q5-res-pct">0%</div><div class="score-lbl">Réussite</div></div>
+        <div class="score-card"><div class="score-val" id="q5-res-lvl">—</div><div class="score-lbl">Niveau</div></div>
+      </div>
+      <div class="card"><div class="breakdown" id="q5-breakdown"></div></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="restartQuiz5()">Recommencer</button><button class="btn" onclick="goPage('home')">Accueil</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE BILAN ═══════════════════════════════════════════ -->
+<div id="page-results" class="page">
+  <div class="container">
+    <div class="global-result">
+      <div class="global-result-title">Bilan général</div>
+      <div class="global-score" id="gr-score">—</div>
+      <div class="global-result-sub" id="gr-sub">Complète les exercices pour voir ton bilan</div>
+    </div>
+    <div id="gr-detail"></div>
+    <div class="btn-row"><button class="btn btn-navy" onclick="goPage('home')">Retour à l'accueil</button></div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────────────────────
+const PAGES = ['home','page1','page2','page3','page4','page5','page-results'];
+const TAB_IDS = [null,'tab-1','tab-2','tab-3','tab-4','tab-5','tab-res'];
+
+function goPage(id) {
+  PAGES.forEach(p => document.getElementById(p).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const idx = PAGES.indexOf(id);
+  if (idx > 0 && TAB_IDS[idx]) document.getElementById(TAB_IDS[idx]).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'page-results') buildGlobalResult();
+}
+
+function markTabDone(tabId) {
+  const el = document.getElementById(tabId);
+  if (el) el.classList.add('done');
+}
+
+// ──────────────────────────────────────────────────────────
+// QUIZ 1 — ENTRETIEN
+// ──────────────────────────────────────────────────────────
+const Q1 = [
+  {phase:'Phase 1 — Préparation',scenario:null,q:"Tu as un entretien demain pour un stage dans une boutique de prêt-à-porter. Que fais-tu ce soir ?",choices:["Je me renseigne sur l'enseigne : son histoire, ses produits, ses valeurs.","Je fais confiance à ce que je sais déjà sur les magasins.","Je prépare uniquement ma tenue, le reste viendra naturellement.","Je révise ma lettre de motivation mot pour mot pour la réciter."],correct:0,fok:"Excellent ! Se renseigner sur l'entreprise montre de la motivation et permet de personnaliser ses réponses.",fko:"Se renseigner sur l'entreprise (site web, réseaux sociaux) est une étape clé. Cela montre ta motivation.",tip:"Consulte le site web de l'entreprise, sa page LinkedIn. Prépare 2-3 infos à citer pendant l'entretien."},
+  {phase:'Phase 1 — Préparation',scenario:null,q:"Quel document est indispensable à apporter le jour de l'entretien ?",choices:["Ton téléphone pour prendre des notes.","Une copie de ton CV et ta lettre de motivation.","Une liste de tes matières scolaires.","Ton dernier bulletin de notes."],correct:1,fok:"Parfait ! Apporter son CV et sa lettre montre du sérieux et permet au recruteur de s'y référer.",fko:"Il faut toujours apporter une copie de son CV et de sa lettre de motivation.",tip:"Apporte au moins 2 exemplaires dans une pochette propre, non froissée."},
+  {phase:'Phase 1 — Préparation',scenario:null,q:"À quelle heure dois-tu arriver pour un entretien fixé à 14h00 ?",choices:["À 14h00 pile.","À 14h30.","Entre 13h45 et 13h55.","À 13h30 pour montrer ta motivation."],correct:2,fok:"Très bien ! Arriver 5 à 10 minutes en avance est idéal.",fko:"L'idéal est d'arriver 5 à 10 min avant. Trop tôt peut gêner, en retard laisse une mauvaise impression.",tip:"Repère le trajet la veille si possible. Prévois du temps pour les imprévus."},
+  {phase:'Phase 1 — Préparation',scenario:null,q:"Quelle réponse prépares-tu en priorité avant l'entretien ?",choices:["La liste de tes loisirs détaillée.","Une présentation de toi-même en 2-3 minutes.","Les détails de ta vie privée et familiale.","La liste des entreprises où tu as déjà postulé."],correct:1,fok:"Bonne réponse ! La question 'Parlez-moi de vous' est presque systématique.",fko:"La présentation personnelle est la question la plus fréquente. Elle doit durer 2-3 minutes.",tip:"Structure : formation → expériences → motivations → pourquoi cette entreprise."},
+  {phase:'Phase 1 — Préparation',scenario:null,q:"Que signifie 'se préparer mentalement' avant un entretien ?",choices:["Apprendre par cœur toutes les réponses possibles.","Anticiper les questions difficiles et réfléchir à ses réponses sans les réciter.","Ne pas trop réfléchir pour garder des réponses spontanées.","Demander à ses amis de jouer le rôle du recruteur pendant 5 minutes."],correct:1,fok:"Exact ! Anticiper sans mémoriser mot pour mot permet des réponses naturelles et structurées.",fko:"La préparation mentale consiste à réfléchir aux questions probables et structurer ses idées.",tip:"Fais une simulation d'entretien avec un(e) camarade ou devant un miroir."},
+  {phase:'Phase 2 — Tenue et comportement',scenario:"Tu entres dans les locaux de l'entreprise pour ton entretien.",q:"Quelle est la première chose à faire en arrivant à l'accueil ?",choices:["S'asseoir directement dans la salle d'attente.","Te présenter à l'accueil : ton nom, le motif de ta visite, l'heure de ton rendez-vous.","Appeler directement le recruteur sur son portable.","Chercher toi-même le bureau du recruteur."],correct:1,fok:"Correct ! Se présenter à l'accueil est la règle de base.",fko:"À l'accueil, il faut toujours se présenter clairement : nom, personne à rencontrer, heure du RV.",tip:"L'entretien commence dès la porte d'entrée. Le personnel d'accueil peut être consulté par le recruteur."},
+  {phase:'Phase 2 — Tenue et comportement',scenario:null,q:"Pour un stage dans un magasin de vêtements, quelle tenue est la plus adaptée ?",choices:["Tenue de sport confortable.","Tenue soignée et sobre, proche de la tenue professionnelle du secteur.","Tenue de soirée élégante pour impressionner.","Jean et baskets pour montrer qu'on est naturel(le)."],correct:1,fok:"Bonne réponse ! La tenue doit être soignée et adaptée au secteur.",fko:"La tenue doit être propre, repassée et adaptée au secteur visé.",tip:"En cas de doute, mieux vaut être légèrement trop habillé(e) que pas assez."},
+  {phase:'Phase 2 — Tenue et comportement',scenario:"Le recruteur te tend la main pour te saluer.",q:"Comment réagis-tu ?",choices:["Tu souris, tu établis un contact visuel et tu serres la main fermement mais sans forcer.","Tu souris mais tu évites le contact physique par timidité.","Tu souris et tu fais la bise comme c'est l'usage.","Tu serres la main très fort pour montrer ta confiance."],correct:0,fok:"Parfait ! Une poignée de main franche, un sourire et un contact visuel : trio gagnant.",fko:"La poignée de main pro doit être ferme sans écraser, avec sourire et regard. Évite la bise.",tip:"Le contact visuel est essentiel. Regarder dans les yeux montre la confiance en soi."},
+  {phase:'Phase 2 — Tenue et comportement',scenario:null,q:"Pendant l'entretien, ton téléphone portable doit être :",choices:["Sur la table, pour montrer que tu es disponible.","Dans ta poche, en mode vibreur.","Éteint ou en mode avion, rangé dans ton sac.","En main pour prendre des notes."],correct:2,fok:"Exact ! Le téléphone doit être coupé et rangé.",fko:"Le téléphone doit être éteint ou en mode avion et rangé dans ton sac.",tip:"Coupe ton téléphone avant même d'entrer dans le bâtiment. Prends un carnet et un stylo."},
+  {phase:'Phase 2 — Tenue et comportement',scenario:null,q:"Quelle posture adoptes-tu face au recruteur ?",choices:["Tu t'affales légèrement dans le fauteuil pour paraître décontracté(e).","Tu es assis(e) bien droit(e), légèrement penché(e) vers l'avant, les mains visibles.","Tu croises les bras pour te sentir à l'aise.","Tu gardes les yeux vers le bas pour montrer ta modestie."],correct:1,fok:"Très bien ! Posture droite, mains visibles, légèrement penché(e) vers l'avant.",fko:"La posture idéale : dos droit, mains visibles, légèrement penché(e) vers l'avant.",tip:"Évite de toucher ton visage ou de croiser les bras. Ces gestes envoient des signaux négatifs."},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur demande : 'Pourquoi voulez-vous faire votre stage chez nous ?'",q:"Quelle réponse est la plus convaincante ?",choices:["'Parce que c'est près de chez moi.'","'J'ai lu que votre enseigne est connue pour sa qualité de service client, ce qui correspond à ma formation en vente.'","'Je veux juste valider mon stage.'","'Parce que ma professeure m'a dit que c'était bien.'"],correct:1,fok:"Excellente réponse ! Elle montre que tu t'es renseigné(e) et fais le lien avec ta formation.",fko:"La meilleure réponse lie l'entreprise à ta formation et à ta motivation personnelle.",tip:"Montre toujours le lien entre l'entreprise, ta formation et tes objectifs."},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur demande : 'Quels sont vos points forts ?'",q:"Comment structures-tu ta réponse ?",choices:["Tu cites 5 qualités en les énumérant rapidement.","Tu choisis 2-3 qualités et tu illustres chacune avec un exemple concret.","Tu dis que tu n'aimes pas te vanter.","Tu lis directement ta lettre de motivation."],correct:1,fok:"Parfait ! 2 à 3 qualités illustrées par des exemples concrets, c'est bien plus convaincant.",fko:"Il faut choisir 2-3 qualités pertinentes et les illustrer avec des exemples précis.",tip:"Ex : 'Je suis organisé(e) : j'ai géré un projet de foire commerciale et respecté tous les délais.'"},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur demande : 'Citez-moi un point à améliorer chez vous.'",q:"Quelle est la meilleure façon de répondre ?",choices:["'Je n'ai aucun défaut qui pourrait gêner.'","'Je suis trop perfectionniste, j'apprends à mieux gérer mes priorités.'","'Je suis souvent en retard, mais je fais des efforts.'","'Je ne sais pas, je n'y ai pas réfléchi.'"],correct:1,fok:"Bonne réponse ! Un axe d'amélioration réel mais non bloquant avec une action correctrice.",fko:"Choisir un défaut travaillable avec une démarche d'amélioration est la meilleure stratégie.",tip:"Choisis un défaut mineur (timidité en public, besoin de tout vérifier) et montre comment tu le gères."},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur te demande : 'Où vous voyez-vous dans 5 ans ?'",q:"Quelle réponse est la plus adaptée pour un lycéen en stage ?",choices:["'Je veux devenir directeur de ce magasin dans 5 ans.'","'Je ne sais pas encore.'","'Je souhaite poursuivre ma formation dans le commerce et développer mes compétences dans un secteur comme le vôtre.'","'Je veux ouvrir ma propre boutique rapidement.'"],correct:2,fok:"Très bien ! Relier son projet au secteur de l'entreprise montre une réflexion sérieuse.",fko:"'Je ne sais pas' est trop vague. Montre un projet de formation en lien avec le secteur.",tip:"Tu peux mentionner une poursuite d'études (BTS) en lien avec le métier."},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur demande : 'Avez-vous des expériences en contact avec le public ?'",q:"Tu n'as pas d'expérience professionnelle. Comment réponds-tu ?",choices:["Tu inventes une expérience.","Tu dis simplement que tu n'as aucune expérience.","Tu mentionnes des expériences de la vie courante ou scolaire (vente solidaire, baby-sitting, bénévolat...).","Tu changes de sujet."],correct:2,fok:"Bonne réponse ! Les expériences de la vie scolaire, associative ou personnelle comptent.",fko:"Inventer est une faute grave. Ne jamais dire 'aucune expérience' sans chercher dans ta vie quotidienne.",tip:"Réfléchis avant à toutes tes expériences, même informelles : foires, marchés, associations, projets scolaires."},
+  {phase:'Phase 3 — Questions du recruteur',scenario:"Le recruteur dit : 'Ce stage est exigeant. Êtes-vous disponible les samedis ?'",q:"Tu as des contraintes le samedi. Que réponds-tu ?",choices:["Tu dis oui directement pour ne pas perdre le stage.","Tu refuses catégoriquement sans explication.","Tu expliques honnêtement ta contrainte et proposes une alternative.","Tu esquives la question en disant que tu verras."],correct:2,fok:"Très bien ! L'honnêteté est toujours préférable. Mentir sur tes disponibilités crée des problèmes.",fko:"Mentir sur ses disponibilités est risqué. Mieux vaut être transparent(e) et proposer une solution.",tip:"Ex : 'J'ai une contrainte certains samedis, mais je suis prêt(e) à m'organiser pour la majorité.'"},
+  {phase:'Phase 4 — Tes questions',scenario:"Le recruteur dit : 'Avez-vous des questions ?'",q:"Quelle question montre le mieux ta motivation ?",choices:["'Est-ce que je serai payé(e) pour ce stage ?'","'Quelles seront les missions principales que je pourrai réaliser pendant le stage ?'","'Est-ce qu'on a beaucoup de travail ici ?'","'Est-ce que vous gardez parfois vos stagiaires ?'"],correct:1,fok:"Parfait ! Demander les missions montre que tu es centré(e) sur l'apprentissage.",fko:"La question sur les missions montre ta motivation pour apprendre.",tip:"Prépare 2-3 questions à l'avance pour montrer que tu t'es préparé(e)."},
+  {phase:'Phase 4 — Tes questions',scenario:null,q:"À la fin de l'entretien, le recruteur dit qu'il te recontactera. Que fais-tu ?",choices:["Tu attends sans rien faire.","Tu l'appelles tous les jours.","Tu le remercies, sors en le saluant, puis envoies un mail de remerciement le jour même.","Tu envoies un message sur les réseaux sociaux."],correct:2,fok:"Excellent ! Un mail de remerciement bref et professionnel est très apprécié.",fko:"Un mail de remerciement est une démarche professionnelle qui te démarque.",tip:"Ex : 'Je vous remercie pour cet entretien et l'accueil que vous m'avez réservé. Cordialement.'"},
+  {phase:'Phase 4 — Tes questions',scenario:null,q:"Après un entretien où tu penses avoir mal répondu à une question, que fais-tu ?",choices:["Tu abandonnes cette candidature.","Tu rappelles le recruteur pour corriger ta réponse.","Tu analyses ce qui n'a pas fonctionné pour t'améliorer lors du prochain entretien.","Tu demandes à tes amis si tu as bien répondu."],correct:2,fok:"Bonne attitude ! Chaque entretien est un apprentissage.",fko:"Un entretien raté n'est pas une fin. L'analyser permet de progresser.",tip:"Après chaque entretien, note les questions difficiles et réfléchis à de meilleures réponses."},
+  {phase:'Phase 4 — Tes questions',scenario:null,q:"Le recruteur te propose une date de stage qui ne correspond pas à ta convention. Que fais-tu ?",choices:["Tu acceptes sans vérifier.","Tu refuses catégoriquement.","Tu expliques que les dates doivent correspondre à ta convention scolaire et proposes d'en informer ton lycée.","Tu demandes à tes parents de gérer."],correct:2,fok:"Très bien ! Les dates du stage sont encadrées par la convention. Il faut coordonner avec le lycée.",fko:"Accepter des dates hors convention peut poser des problèmes légaux. Il faut coordonner avec le lycée.",tip:"La convention de stage est un document officiel. Les dates doivent être validées par le lycée."}
+];
+
+let q1Idx=0,q1Score=0,q1Answers=[],q1Timer=null,q1Time=60,q1Answered=false;
+
+function startQuiz1(){
+  q1Idx=0;q1Score=0;q1Answers=[];
+  document.getElementById('quiz1-intro').style.display='none';
+  document.getElementById('quiz1-area').style.display='block';
+  document.getElementById('quiz1-result').style.display='none';
+  renderQ1();
+}
+function restartQuiz1(){
+  document.getElementById('quiz1-result').style.display='none';
+  startQuiz1();
+}
+function renderQ1(){
+  q1Answered=false;
+  const q=Q1[q1Idx];
+  document.getElementById('q1-phase').textContent=q.phase;
+  document.getElementById('q1-counter').textContent=(q1Idx+1)+'/'+Q1.length;
+  document.getElementById('q1-prog').style.width=Math.round(q1Idx/Q1.length*100)+'%';
+  document.getElementById('q1-qcount').textContent='Question '+(q1Idx+1)+' sur '+Q1.length;
+  document.getElementById('q1-question').textContent=q.q;
+  const sc=document.getElementById('q1-scenario');
+  if(q.scenario){sc.textContent=q.scenario;sc.style.display='block';}else{sc.style.display='none';}
+  const cc=document.getElementById('q1-choices');
+  cc.innerHTML='';
+  q.choices.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='choice';b.textContent=c;
+    b.onclick=()=>selectQ1(i);
+    cc.appendChild(b);
+  });
+  document.getElementById('q1-feedback').innerHTML='';
+  document.getElementById('q1-tip').innerHTML='';
+  document.getElementById('q1-next').style.display='none';
+  startQ1Timer();
+}
+function startQ1Timer(){
+  clearInterval(q1Timer);q1Time=60;
+  const row=document.getElementById('q1-timer-row');
+  row.classList.remove('timer-danger');
+  updateQ1Timer();
+  q1Timer=setInterval(()=>{
+    q1Time--;updateQ1Timer();
+    if(q1Time<=10)row.classList.add('timer-danger');
+    if(q1Time<=0){clearInterval(q1Timer);if(!q1Answered)timeoutQ1();}
+  },1000);
+}
+function updateQ1Timer(){document.getElementById('q1-time').textContent=q1Time;}
+function timeoutQ1(){
+  q1Answered=true;
+  q1Answers.push({q:Q1[q1Idx].q,chosen:-1,correct:Q1[q1Idx].correct,ok:false});
+  document.getElementById('q1-feedback').innerHTML='<div class="feedback feedback-ko"><strong>Temps écoulé !</strong>La bonne réponse est surlignée.</div>';
+  highlightCorrectQ1();
+  if(Q1[q1Idx].tip)document.getElementById('q1-tip').innerHTML='<div class="tip-box"><b>Conseil :</b>'+Q1[q1Idx].tip+'</div>';
+  document.getElementById('q1-next').style.display='inline-flex';
+}
+function selectQ1(i){
+  if(q1Answered)return;q1Answered=true;clearInterval(q1Timer);
+  const q=Q1[q1Idx];const ok=i===q.correct;
+  if(ok)q1Score++;
+  q1Answers.push({q:q.q,chosen:i,correct:q.correct,ok:ok});
+  const btns=document.querySelectorAll('#q1-choices .choice');
+  btns.forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===i&&ok)b.classList.add('correct');
+    if(idx===i&&!ok)b.classList.add('wrong');
+    if(idx===q.correct&&!ok)b.classList.add('reveal');
+  });
+  document.getElementById('q1-feedback').innerHTML=ok
+    ?'<div class="feedback feedback-ok"><strong>Bonne réponse !</strong>'+q.fok+'</div>'
+    :'<div class="feedback feedback-ko"><strong>Ce n\'est pas la meilleure réponse.</strong>'+q.fko+'</div>';
+  if(q.tip)document.getElementById('q1-tip').innerHTML='<div class="tip-box"><b>Conseil :</b>'+q.tip+'</div>';
+  document.getElementById('q1-next').style.display='inline-flex';
+}
+function highlightCorrectQ1(){
+  const btns=document.querySelectorAll('#q1-choices .choice');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===Q1[q1Idx].correct)b.classList.add('reveal');});
+}
+function nextQ1(){
+  q1Idx++;
+  if(q1Idx>=Q1.length)showQ1Result();
+  else renderQ1();
+}
+function showQ1Result(){
+  clearInterval(q1Timer);
+  document.getElementById('quiz1-area').style.display='none';
+  document.getElementById('quiz1-result').style.display='block';
+  const pct=Math.round(q1Score/Q1.length*100);
+  document.getElementById('q1-res-score').textContent=q1Score+'/'+Q1.length;
+  document.getElementById('q1-res-pct').textContent=pct+'%';
+  document.getElementById('q1-res-lvl').textContent=pct>=85?'Expert':pct>=65?'En forme':pct>=45?'À revoir':'Débutant';
+  const bd=document.getElementById('q1-breakdown');bd.innerHTML='';
+  q1Answers.forEach((a,i)=>{
+    const q=Q1[i];
+    bd.innerHTML+='<div class="breakdown-item"><div class="bk-icon '+(a.ok?'bk-ok':'bk-ko')+'">'+(a.ok?'✓':'✗')+'</div><div><div class="bk-q">'+q.q+'</div>'+(a.ok?'<div class="bk-a bk-correct">Correct !</div>':'<div class="bk-a">Bonne réponse : <span class="bk-correct">'+q.choices[a.correct]+'</span></div>')+'</div></div>';
+  });
+  markTabDone('tab-1');
+  scores.q1=pct;
+}
+
+// ──────────────────────────────────────────────────────────
+// DRAG & DROP ENGINE
+// ──────────────────────────────────────────────────────────
+let draggedWord=null;
+let selectedChip=null;
+
+function initDragDrop(bankId, words){
+  const bank=document.getElementById(bankId);
+  bank.innerHTML='';
+  words.forEach(w=>{
+    const chip=document.createElement('div');
+    chip.className='word-chip';chip.textContent=w;chip.dataset.word=w;
+    chip.draggable=true;
+    chip.addEventListener('dragstart',e=>{draggedWord=w;chip.classList.add('dragging');clearChipSelection();});
+    chip.addEventListener('dragend',e=>{chip.classList.remove('dragging');});
+    chip.addEventListener('click',()=>chipClick(chip,w));
+    bank.appendChild(chip);
+  });
+}
+
+function clearChipSelection(){
+  if(selectedChip){selectedChip.classList.remove('selected-chip');selectedChip=null;}
+  // remove pulse on all blanks
+  document.querySelectorAll('.blank-drop.waiting').forEach(b=>b.classList.remove('waiting'));
+}
+
+function chipClick(chip,word){
+  if(chip.classList.contains('used'))return;
+  if(selectedChip===chip){clearChipSelection();return;}
+  clearChipSelection();
+  selectedChip=chip;
+  chip.classList.add('selected-chip');
+  // make unfilled blanks pulse so student knows where to click
+  document.querySelectorAll('.blank-drop:not(.correct-fill):not([data-locked])').forEach(b=>{
+    if(!b.dataset.filled||b.dataset.filled==='') b.classList.add('waiting');
+  });
+}
+
+function clickBlank(id){
+  const blank=document.getElementById(id);
+  if(blank.dataset.locked)return;
+  if(selectedChip){
+    // place the word
+    if(blank.dataset.filled) returnWordToBank(blank, false);
+    const word=selectedChip.dataset.word;
+    blank.textContent=word;blank.classList.add('filled');blank.classList.remove('waiting');
+    blank.dataset.filled=word;
+    selectedChip.classList.add('used');
+    clearChipSelection();
+  } else if(blank.classList.contains('filled')&&!blank.dataset.locked){
+    // tap on filled blank without chip selected → return word
+    returnWordToBank(blank, true);
+  }
+}
+
+function returnWordToBank(blank, clearFill){
+  const word=blank.dataset.filled;
+  if(!word)return;
+  if(clearFill){
+    blank.textContent='________';blank.classList.remove('filled','correct-fill','wrong-fill','waiting');
+    blank.style.borderColor='';delete blank.dataset.filled;
+  }
+  const bankId=blank.id.startsWith('cv')?'cv-bank':'lm-bank';
+  document.querySelectorAll('#'+bankId+' .word-chip').forEach(c=>{if(c.dataset.word===word)c.classList.remove('used');});
+}
+
+function dragOver(e){e.preventDefault();e.currentTarget.classList.add('drag-over');}
+function dragLeave(e){e.currentTarget.classList.remove('drag-over');}
+function dropWord(e,id){
+  e.preventDefault();
+  const blank=document.getElementById(id);
+  e.currentTarget.classList.remove('drag-over');
+  if(blank.dataset.locked)return;
+  if(!draggedWord)return;
+  if(blank.dataset.filled) returnWordToBank(blank, false);
+  blank.textContent=draggedWord;blank.classList.add('filled');blank.classList.remove('waiting');blank.dataset.filled=draggedWord;
+  const bankId=id.startsWith('cv')?'cv-bank':'lm-bank';
+  document.querySelectorAll('#'+bankId+' .word-chip').forEach(c=>{if(c.dataset.word===draggedWord)c.classList.add('used');});
+  draggedWord=null;
+}
+
+// ──────────────────────────────────────────────────────────
+// CV
+// ──────────────────────────────────────────────────────────
+const CV_WORDS=['conseil','Bac Professionnel','Baby-sitting','niveau B1','3 semaines','MARTIN','logiciel','Bénévolat','relation client','Bac Pro Vente','solidaires','caisse'];
+
+function initCV(){initDragDrop('cv-bank',CV_WORDS);}
+
+function checkCV(){
+  let ok=0,total=0;
+  document.querySelectorAll('#cv-doc .blank-drop').forEach(b=>{
+    total++;
+    const filled=b.dataset.filled;
+    const answer=b.dataset.answer;
+    if(filled&&filled===answer){b.classList.add('correct-fill');b.classList.remove('wrong-fill');b.dataset.locked='1';ok++;}
+    else if(filled){b.classList.add('wrong-fill');b.classList.remove('filled');}
+    else{b.style.borderColor='var(--red)';}
+  });
+  const pct=Math.round(ok/total*100);
+  const res=document.getElementById('cv-result');
+  res.innerHTML='<div class="feedback '+(pct>=80?'feedback-ok':'feedback-ko')+'"><strong>'+ok+' / '+total+' bonnes réponses ('+pct+'%)</strong>'+(pct>=80?'Excellent ! Tu connais bien les rubriques d\'un CV professionnel.':'Certaines réponses sont incorrectes. Les zones en rouge sont à corriger. Les bonnes réponses sont verrouillées en vert.')+'</div>';
+  if(pct===100){markTabDone('tab-2');scores.cv=100;}
+  else{scores.cv=pct;}
+}
+
+function resetCV(){
+  clearChipSelection();
+  document.querySelectorAll('#cv-doc .blank-drop').forEach(b=>{
+    b.textContent='________';b.classList.remove('filled','correct-fill','wrong-fill','waiting');
+    b.style.borderColor='';delete b.dataset.filled;delete b.dataset.locked;
+  });
+  initCV();
+  document.getElementById('cv-result').innerHTML='';
+}
+
+// ──────────────────────────────────────────────────────────
+// LETTRE DE MOTIVATION
+// ──────────────────────────────────────────────────────────
+const LM_WORDS=['candidature','réelle','entretien','Commerce','ponctuelle','3 semaines','salutations','accueil','motivée','réputation','contact','Dynamique','qualité'];
+
+function initLM(){initDragDrop('lm-bank',LM_WORDS);}
+
+function checkLM(){
+  let ok=0,total=0;
+  document.querySelectorAll('#lm-doc .blank-drop').forEach(b=>{
+    total++;
+    const filled=b.dataset.filled;
+    const answer=b.dataset.answer;
+    if(filled&&filled===answer){b.classList.add('correct-fill');b.classList.remove('wrong-fill');b.dataset.locked='1';ok++;}
+    else if(filled){b.classList.add('wrong-fill');b.classList.remove('filled');}
+    else{b.style.borderColor='var(--red)';}
+  });
+  const pct=Math.round(ok/total*100);
+  const res=document.getElementById('lm-result');
+  res.innerHTML='<div class="feedback '+(pct>=80?'feedback-ok':'feedback-ko')+'"><strong>'+ok+' / '+total+' bonnes réponses ('+pct+'%)</strong>'+(pct>=80?'Excellent ! Tu maîtrises la structure d\'une lettre de motivation.':'Certaines réponses sont incorrectes. Les zones en rouge sont à corriger.')+'</div>';
+  if(pct===100){markTabDone('tab-3');scores.lm=100;}
+  else{scores.lm=pct;}
+}
+
+function resetLM(){
+  clearChipSelection();
+  document.querySelectorAll('#lm-doc .blank-drop').forEach(b=>{
+    b.textContent='________';b.classList.remove('filled','correct-fill','wrong-fill','waiting');
+    b.style.borderColor='';delete b.dataset.filled;delete b.dataset.locked;
+  });
+  initLM();
+  document.getElementById('lm-result').innerHTML='';
+}
+
+// ──────────────────────────────────────────────────────────
+// TÉLÉPHONE
+// ──────────────────────────────────────────────────────────
+const PHONE = [
+  {bubble:"📳 Ton téléphone sonne. Le nom affiché : 'MODE&STYLE RH'. Que fais-tu ?",q:"Comment réagis-tu ?",choices:["Tu décroches dans un endroit calme, tu te redresses et tu réponds clairement.","Tu laisses sonner : tu rappelleras plus tard.","Tu décroches en courant pour montrer ta réactivité.","Tu envoies un SMS : 'Je peux pas parler là'."],correct:0,fok:"Parfait ! Décrocher rapidement dans un endroit calme est la bonne attitude.",fko:"Il faut décrocher dès que possible, dans un endroit calme, avec une voix assurée.",tip:"Si tu es dans un endroit bruyant, déplace-toi avant de décrocher."},
+  {bubble:"Mme Dupont : 'Bonjour, je cherche bien Mlle/M. [ton nom] ?'",q:"Comment te présentes-tu ?",choices:["'Ouais c'est moi.'","'Bonjour Madame, oui c'est bien [prénom + nom], bonjour.'","'Oui c'est moi, c'est pour quoi ?'","'Allô ?'"],correct:1,fok:"Excellent ! Confirmer son identité de façon polie et complète : prénom + nom.",fko:"La bonne formule : 'Bonjour Madame, oui c'est bien [prénom + nom].' Pas de 'ouais' ni de 'allô' en rappel.",tip:"Souris pendant que tu parles : ça s'entend au téléphone et rend la voix plus agréable."},
+  {bubble:"Mme Dupont : 'Je vous appelle au sujet de votre candidature pour un stage. Avez-vous quelques minutes ?'",q:"Que réponds-tu ?",choices:["'Oui bien sûr, je vous écoute Madame.'","'Oui mais faites vite, j'ai cours dans 5 min.'","'Attendez je sors dehors.' (et tu laisses attendre 3 min)","'Je peux vous rappeler plutôt ?'"],correct:0,fok:"Bonne réponse ! Montrer qu'on est disponible et attentif est essentiel.",fko:"'Oui bien sûr, je vous écoute Madame' est la formule idéale. Jamais se précipiter ou faire attendre.",tip:"Si tu ne peux vraiment pas parler, il est acceptable de demander poliment de rappeler en proposant un créneau précis."},
+  {bubble:"Mme Dupont : 'Pouvez-vous me rappeler pourquoi vous souhaitez faire votre stage chez nous ?'",q:"Comment réponds-tu ?",choices:["'Ben... parce que j'ai besoin d'un stage pour mon bac.'","'Votre boutique m'attire car vous êtes reconnus pour votre service client, ce qui correspond à ma formation en vente.'","'Je sais pas trop, j'ai postulé à plusieurs endroits.'","'Je vous ai déjà écrit ça dans ma lettre.'"],correct:1,fok:"Parfait ! Personnaliser sa réponse en liant l'entreprise à sa formation.",fko:"La réponse doit lier l'entreprise à ta motivation personnelle. 'J'ai besoin d'un stage' n'est pas convaincant.",tip:"Prépare cette réponse avant tout contact : elle est presque toujours posée."},
+  {bubble:"Mme Dupont : 'Êtes-vous disponible pour un entretien mardi à 10h ?'",q:"Comment réagis-tu ?",choices:["'Oui parfait, mardi 10h, j'y serai. Quelle est l'adresse exacte s'il vous plaît ?'","'Mardi... je dois vérifier... je vous rappelle.'","'Oui ok.' (sans rien noter)","'Ça dépend, je dois voir avec mes parents.'"],correct:0,fok:"Excellent ! Confirmer, accepter et demander les informations pratiques.",fko:"Il faut confirmer la date, accepter clairement et noter les informations (adresse, nom de l'interlocuteur).",tip:"Ayez toujours un carnet et un stylo à portée quand vous envoyez des candidatures."},
+  {bubble:"Mme Dupont : 'Avez-vous des questions sur le stage avant de nous voir ?'",q:"Que demandes-tu ?",choices:["'Non, tout va bien merci.'","'Est-ce qu'il y a une prime pour les stagiaires ?'","'Pourriez-vous me préciser les missions principales que j'aurai à effectuer ?'","'C'est combien d'heures par semaine ?'"],correct:2,fok:"Très bien ! Demander les missions montre ta motivation pour apprendre.",fko:"Demander les missions montre que tu es centré(e) sur l'apprentissage. La question sur les horaires ou la prime peut attendre.",tip:"Au téléphone, une seule question bien choisie suffit. Garde les autres pour l'entretien."},
+  {bubble:"Mme Dupont : 'Très bien, à mardi alors. Bonne journée !'",q:"Comment termines-tu l'appel ?",choices:["'Ok ! Bye !'","'Merci beaucoup Madame, je serai là à 10h. Bonne journée à vous également.'","'Merci, à plus.'","'Super, ciao !'"],correct:1,fok:"Parfait ! Une formule de politesse complète pour clore l'appel professionnellement.",fko:"La formule professionnelle : remercier, confirmer le RV et souhaiter une bonne journée.",tip:"Ne raccroche pas en premier : attends que l'interlocuteur ait raccroché avant toi."},
+  {bubble:"📱 Appel terminé. Que fais-tu immédiatement après avoir raccroché ?",q:"Quelle est la bonne action post-appel ?",choices:["Tu continues ce que tu faisais avant.","Tu notes dans ton agenda : date, heure, lieu de l'entretien et nom de la personne.","Tu préviens tes amis sur les réseaux sociaux.","Tu attends lundi pour t'en souvenir."],correct:1,fok:"Excellent ! Noter immédiatement les informations évite toute confusion ou oubli.",fko:"Il faut noter immédiatement dans son agenda ou carnet : date, heure, lieu, nom du contact.",tip:"Crée un tableau de suivi de tes candidatures : entreprise, contact, date de candidature, suite donnée."}
+];
+
+let phIdx=0,phScore=0,phAnswered=false,phAnswers=[];
+
+function startPhone(){
+  phIdx=0;phScore=0;phAnswers=[];phAnswered=false;
+  document.getElementById('phone-intro').style.display='none';
+  document.getElementById('phone-area').style.display='block';
+  document.getElementById('phone-result').style.display='none';
+  renderPhone();
+}
+
+function renderPhone(){
+  phAnswered=false;
+  const s=PHONE[phIdx];
+  document.getElementById('ph-step-lbl').textContent='Étape '+(phIdx+1)+'/'+PHONE.length;
+  document.getElementById('ph-score-lbl').textContent=phScore+' pts';
+  document.getElementById('ph-prog').style.width=Math.round(phIdx/PHONE.length*100)+'%';
+  document.getElementById('ph-bubble').textContent=s.bubble;
+  document.getElementById('ph-question').textContent=s.q;
+  const cc=document.getElementById('ph-choices');cc.innerHTML='';
+  s.choices.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='choice';b.textContent=c;
+    b.onclick=()=>selectPhone(i);
+    cc.appendChild(b);
+  });
+  document.getElementById('ph-feedback').innerHTML='';
+  document.getElementById('ph-next').style.display='none';
+}
+
+function selectPhone(i){
+  if(phAnswered)return;phAnswered=true;
+  const s=PHONE[phIdx];const ok=i===s.correct;
+  if(ok)phScore++;
+  phAnswers.push({q:s.q,chosen:i,correct:s.correct,ok:ok});
+  const btns=document.querySelectorAll('#ph-choices .choice');
+  btns.forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===i&&ok)b.classList.add('correct');
+    if(idx===i&&!ok)b.classList.add('wrong');
+    if(idx===s.correct&&!ok)b.classList.add('reveal');
+  });
+  document.getElementById('ph-feedback').innerHTML=
+    (ok?'<div class="feedback feedback-ok"><strong>Bonne réponse !</strong>'+s.fok+'</div>'
+      :'<div class="feedback feedback-ko"><strong>Pas tout à fait.</strong>'+s.fko+'</div>')+
+    (s.tip?'<div class="tip-box"><b>Conseil :</b>'+s.tip+'</div>':'');
+  document.getElementById('ph-next').style.display='inline-flex';
+  if(phIdx===PHONE.length-1)document.getElementById('ph-next').textContent='Voir les résultats →';
+}
+
+function nextPhone(){
+  phIdx++;
+  if(phIdx>=PHONE.length)showPhoneResult();
+  else renderPhone();
+}
+
+function showPhoneResult(){
+  document.getElementById('phone-area').style.display='none';
+  document.getElementById('phone-result').style.display='block';
+  const pct=Math.round(phScore/PHONE.length*100);
+  document.getElementById('ph-res-score').textContent=phScore+'/'+PHONE.length;
+  document.getElementById('ph-res-pct').textContent=pct+'%';
+  document.getElementById('ph-res-lvl').textContent=pct>=85?'Expert':pct>=65?'À l\'aise':pct>=45?'À revoir':'Débutant';
+  const bd=document.getElementById('ph-breakdown');bd.innerHTML='';
+  phAnswers.forEach((a,i)=>{
+    const s=PHONE[i];
+    bd.innerHTML+='<div class="breakdown-item"><div class="bk-icon '+(a.ok?'bk-ok':'bk-ko')+'">'+(a.ok?'✓':'✗')+'</div><div><div class="bk-q">'+s.q+'</div>'+(a.ok?'<div class="bk-a bk-correct">Correct !</div>':'<div class="bk-a">Bonne réponse : <span class="bk-correct">'+s.choices[a.correct]+'</span></div>')+'</div></div>';
+  });
+  markTabDone('tab-4');scores.phone=pct;
+}
+
+// ──────────────────────────────────────────────────────────
+// QUIZ 5 — DROITS
+// ──────────────────────────────────────────────────────────
+// Sources : Code de l'éducation art. L124-1 et suivants, Loi n°2014-788 du 10 juillet 2014
+const Q5 = [
+  {q:"Un stage en entreprise est possible sans convention de stage signée.",choices:["Vrai","Faux"],correct:1,fok:"Exact ! La convention de stage est obligatoire. Sans elle, le stage est illégal (art. L124-1 Code de l'éducation).",fko:"Faux. La convention de stage est OBLIGATOIRE. Elle lie le lycée, l'entreprise et le stagiaire. Sans convention, le stage est illégal.",src:"Source : Article L124-1 du Code de l'éducation."},
+  {q:"Le stagiaire a accès à la cantine ou aux titres-restaurant de l'entreprise dans les mêmes conditions que les salariés.",choices:["Vrai","Faux"],correct:0,fok:"Vrai ! Depuis la loi du 10 juillet 2014, le stagiaire bénéficie des mêmes conditions d'accès que les salariés (cantine, tickets resto, transports).",fko:"C'est vrai. Le stagiaire bénéficie des mêmes avantages que les salariés pour la restauration et les transports (loi 2014-788).",src:"Source : Article L124-13 du Code de l'éducation, loi 2014-788."},
+  {q:"Le stagiaire peut être compté dans les effectifs de l'entreprise pour les obligations légales.",choices:["Vrai","Faux"],correct:1,fok:"Correct ! Le stagiaire n'est pas salarié et n'est PAS compté dans les effectifs de l'entreprise.",fko:"Faux. Le stagiaire n'est pas salarié et n'est pas comptabilisé dans les effectifs de l'entreprise.",src:"Source : Article L124-2 du Code de l'éducation."},
+  {q:"Le nombre de stagiaires accueillis simultanément dans une entreprise est limité par la loi.",choices:["Vrai","Faux"],correct:0,fok:"Vrai ! Le nombre de stagiaires est limité selon la taille de l'entreprise (art. L124-8 Code de l'éducation). Ex : 3 stagiaires max pour 20 salariés.",fko:"C'est vrai. La loi limite le nombre de stagiaires simultanés selon les effectifs de l'entreprise pour éviter les abus.",src:"Source : Article L124-8 du Code de l'éducation."},
+  {q:"Un stagiaire peut remplacer un salarié absent.",choices:["Vrai","Faux"],correct:1,fok:"Exact ! Un stagiaire ne peut PAS remplacer un salarié absent. Il doit avoir un tuteur et des missions formatives.",fko:"Faux. La loi interdit formellement de faire remplacer un salarié par un stagiaire. Le stage doit avoir un objectif pédagogique.",src:"Source : Article L124-7 du Code de l'éducation."},
+  {q:"La convention de stage doit mentionner le nom du tuteur en entreprise.",choices:["Vrai","Faux"],correct:0,fok:"Vrai ! La convention doit mentionner le nom du tuteur (ou maître de stage) qui encadre le stagiaire.",fko:"C'est vrai. La désignation d'un tuteur est obligatoire et son nom doit figurer dans la convention.",src:"Source : Article D124-2 du Code de l'éducation."},
+  {q:"Le stagiaire peut réaliser des astreintes ou des permanences seul dans l'entreprise.",choices:["Vrai","Faux"],correct:1,fok:"Exact ! Le stagiaire ne peut pas réaliser de tâches impliquant des responsabilités trop importantes ou des risques.",fko:"Faux. Le stagiaire ne peut pas être soumis à des astreintes ou responsabilités équivalentes à celles d'un salarié.",src:"Source : Article L124-7 du Code de l'éducation."},
+  {q:"Le lycée peut visiter l'élève stagiaire sur son lieu de stage.",choices:["Vrai","Faux"],correct:0,fok:"Vrai ! L'établissement scolaire peut effectuer des visites de suivi pendant le stage. C'est même recommandé.",fko:"C'est vrai. Le lycée est responsable de la convention et peut (et devrait) effectuer des visites de suivi.",src:"Source : Article L124-4 du Code de l'éducation."},
+  {q:"Si un accident survient pendant le stage, c'est l'assurance de l'élève qui intervient, pas celle de l'entreprise.",choices:["Vrai","Faux"],correct:1,fok:"Exact ! En cas d'accident survenant dans l'entreprise ou pendant les trajets liés au stage, c'est la législation accidents du travail qui s'applique, pas l'assurance personnelle de l'élève.",fko:"Faux. Le stagiaire est couvert par la législation sur les accidents du travail pendant le stage. L'entreprise et l'établissement doivent avoir souscrit les assurances nécessaires.",src:"Source : Article L124-14 du Code de l'éducation."}
+];
+
+let q5Idx=0,q5Score=0,q5Answers=[];
+
+function startQuiz5(){
+  q5Idx=0;q5Score=0;q5Answers=[];
+  document.getElementById('quiz5-intro').style.display='none';
+  document.getElementById('quiz5-area').style.display='block';
+  document.getElementById('quiz5-result').style.display='none';
+  renderQ5();
+}
+function restartQuiz5(){
+  document.getElementById('quiz5-result').style.display='none';
+  startQuiz5();
+}
+function renderQ5(){
+  const q=Q5[q5Idx];
+  document.getElementById('q5-counter').textContent=(q5Idx+1)+'/'+Q5.length;
+  document.getElementById('q5-prog').style.width=Math.round(q5Idx/Q5.length*100)+'%';
+  document.getElementById('q5-qcount').textContent='Affirmation '+(q5Idx+1)+' sur '+Q5.length;
+  document.getElementById('q5-question').textContent=q.q;
+  const cc=document.getElementById('q5-choices');cc.innerHTML='';
+  q.choices.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='choice';b.textContent=c;
+    b.onclick=()=>selectQ5(i);
+    cc.appendChild(b);
+  });
+  document.getElementById('q5-feedback').innerHTML='';
+  document.getElementById('q5-next').style.display='none';
+}
+function selectQ5(i){
+  const q=Q5[q5Idx];const ok=i===q.correct;
+  if(ok)q5Score++;
+  q5Answers.push({q:q.q,chosen:i,correct:q.correct,ok:ok});
+  const btns=document.querySelectorAll('#q5-choices .choice');
+  btns.forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===i&&ok)b.classList.add('correct');
+    if(idx===i&&!ok)b.classList.add('wrong');
+    if(idx===q.correct&&!ok)b.classList.add('reveal');
+  });
+  document.getElementById('q5-feedback').innerHTML=
+    (ok?'<div class="feedback feedback-ok"><strong>Bonne réponse !</strong>'+q.fok+'</div>'
+      :'<div class="feedback feedback-ko"><strong>Mauvaise réponse.</strong>'+q.fko+'</div>')+
+    '<div class="tip-box"><b>Source :</b>'+q.src+'</div>';
+  document.getElementById('q5-next').style.display='inline-flex';
+  if(q5Idx===Q5.length-1)document.getElementById('q5-next').textContent='Voir les résultats →';
+}
+function nextQ5(){
+  q5Idx++;
+  if(q5Idx>=Q5.length)showQ5Result();
+  else renderQ5();
+}
+function showQ5Result(){
+  document.getElementById('quiz5-area').style.display='none';
+  document.getElementById('quiz5-result').style.display='block';
+  const pct=Math.round(q5Score/Q5.length*100);
+  document.getElementById('q5-res-score').textContent=q5Score+'/'+Q5.length;
+  document.getElementById('q5-res-pct').textContent=pct+'%';
+  document.getElementById('q5-res-lvl').textContent=pct>=85?'Expert':pct>=65?'En forme':pct>=45?'À revoir':'Débutant';
+  const bd=document.getElementById('q5-breakdown');bd.innerHTML='';
+  q5Answers.forEach((a,i)=>{
+    const q=Q5[i];
+    bd.innerHTML+='<div class="breakdown-item"><div class="bk-icon '+(a.ok?'bk-ok':'bk-ko')+'">'+(a.ok?'✓':'✗')+'</div><div><div class="bk-q">'+q.q+'</div>'+(a.ok?'<div class="bk-a bk-correct">Correct !</div>':'<div class="bk-a">Bonne réponse : <span class="bk-correct">'+q.choices[a.correct]+'</span></div>')+'</div></div>';
+  });
+  markTabDone('tab-5');scores.q5=pct;
+}
+
+// ──────────────────────────────────────────────────────────
+// BILAN GLOBAL
+// ──────────────────────────────────────────────────────────
+const scores={q1:null,cv:null,lm:null,phone:null,q5:null};
+const scoreLabels={q1:'Entretien d\'embauche',cv:'CV à compléter',lm:'Lettre de motivation',phone:'Appel téléphonique',q5:'Droits du stagiaire'};
+
+function buildGlobalResult(){
+  const vals=Object.values(scores).filter(v=>v!==null);
+  if(vals.length===0){
+    document.getElementById('gr-score').textContent='—';
+    document.getElementById('gr-sub').textContent='Complète au moins un exercice pour voir ton bilan.';
+    document.getElementById('gr-detail').innerHTML='';
+    return;
+  }
+  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  document.getElementById('gr-score').textContent=avg+'%';
+  document.getElementById('gr-sub').textContent=(avg>=80?'Excellent niveau ! Tu es prêt(e) pour ton stage.':avg>=60?'Bon niveau. Quelques points à consolider avant le stage.':'Continue l\'entraînement. Reprends les exercices les moins réussis.')+' ('+vals.length+'/5 exercices complétés)';
+  let html='<div class="card"><div style="font-weight:600;margin-bottom:0.75rem;">Résultats par exercice</div>';
+  Object.entries(scores).forEach(([k,v])=>{
+    if(v===null){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-200);font-size:14px;"><span style="color:var(--gray-600)">'+scoreLabels[k]+'</span><span style="color:var(--gray-400);font-size:12px;">Non complété</span></div>';
+    } else {
+      const color=v>=80?'var(--green)':v>=60?'var(--amber)':'var(--red)';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-200);font-size:14px;"><span>'+scoreLabels[k]+'</span><span style="font-weight:600;color:'+color+'">'+v+'%</span></div>';
+    }
+  });
+  html+='</div>';
+  document.getElementById('gr-detail').innerHTML=html;
+}
+
+// ──────────────────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────────────────
+initCV();
+initLM();
+</script>
+</body>
+</html>
